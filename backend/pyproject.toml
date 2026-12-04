@@ -1,0 +1,10 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "mlbdzj", email = "2913152545@qq.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
