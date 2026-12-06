@@ -1,3 +1,403 @@
+.app {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.stats {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 0;
+  font-size: 14px;
+}
+
+.stats strong {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.banner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border: 1px solid #f3c6c6;
+  border-radius: 10px;
+  background: #fff1f1;
+  color: var(--danger);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+.map-card,
+.panel-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 30px -24px rgba(24, 12, 48, 0.45);
+}
+
+.map-card {
+  height: 620px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.panel-card {
+  max-height: 620px;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.china-map-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.china-map {
+  width: 100%;
+  height: 100%;
+}
+
+.map-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  color: var(--text);
+  background: rgba(251, 250, 252, 0.75);
+  border-radius: 12px;
+}
+
+.map-error {
+  align-content: center;
+  color: var(--danger);
+}
+
+.map-error button {
+  justify-self: center;
+}
+
+.overview h2,
+.province-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.overview h3 {
+  margin: 20px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.muted {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.recent {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.recent-place {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.recent-meta {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.province-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.back-button {
+  margin-bottom: 12px;
+  padding: 3px 10px;
+  font-size: 13px;
+}
+
+.province-header .muted {
+  margin-top: 4px;
+}
+
+.province-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.province-actions button {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.chip span {
+  margin-left: 2px;
+  opacity: 0.7;
+}
+
+.chip.active {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.empty-hint {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.visit-form {
+  margin-top: 18px;
+}
+
+.visit-form label {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 14px;
+}
+
+.visit-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-error {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.visit-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visit-item {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.visit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.visit-head strong {
+  color: var(--text-h);
+}
+
+.visit-head time {
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.visit-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.stars {
+  letter-spacing: 1px;
+  color: #d97706;
+}
+
+.visit-note {
+  margin-top: 8px;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.visit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.visit-actions button {
+  padding: 3px 10px;
+  font-size: 13px;
+}
+
+.visit-actions button:last-child:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    background 0.15s;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+button.primary:hover:not(:disabled) {
+  border-color: #6d28d9;
+  background: #6d28d9;
+  color: #fff;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-h);
+  font: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 1px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+@media (max-width: 960px) {
+  .app {
+    padding: 20px 16px 32px;
+  }
+
+  .app-header h1 {
+    font-size: 24px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-card {
+    height: 58vh;
+    min-height: 340px;
+  }
+
+  .panel-card {
+    max-height: none;
+  }
+}
 .balance-card {
   width: min(420px, 100%);
   padding: 20px 24px;
@@ -39,4 +439,10 @@
 
 .balance-error button {
   margin-left: 8px;
+}
+
+.balance-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
 }
