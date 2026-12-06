@@ -1,3 +1,4 @@
+import BalanceCard from './components/BalanceCard'
 import { useEffect, useMemo, useState } from 'react'
 import ChinaMap from './components/ChinaMap'
 import ProvincePanel from './components/ProvincePanel'
@@ -176,7 +177,7 @@ export default function App() {
             onSelectCity={selectCity}
           />
         </section>
-
+        
         <aside className="panel-card">
           {selectedProvince ? (
             <ProvincePanel
@@ -225,6 +226,7 @@ export default function App() {
                   </ul>
                 </>
               )}
+              <BalanceCard />
             </section>
           )}
         </aside>

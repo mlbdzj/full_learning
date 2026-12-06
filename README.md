@@ -45,3 +45,9 @@ npm run dev
 - `frontend/src/data/cities.json`：全国 370 个市级单位的名称、adcode 和中心坐标，由 DataV 各省市级数据整理生成，用于地图上的城市圆点。
 
 以上数据仅用于个人学习；若要公开上线，请换用带审图号的合规地图数据。
+
+- `frontend/`：Vite + React + TypeScript
+- `backend/`：Python（uv 管理）
+
+前端运行方式见 [frontend/README.md](frontend/README.md)。
+

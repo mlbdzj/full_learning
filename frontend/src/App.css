@@ -392,3 +392,51 @@ textarea {
     max-height: none;
   }
 }
+.balance-card {
+  width: min(420px, 100%);
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--social-bg);
+  text-align: left;
+}
+
+.balance-card h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.balance-rows {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+}
+
+.balance-rows dt {
+  color: var(--text);
+}
+
+.balance-rows dd {
+  margin: 0;
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-muted {
+  color: var(--text);
+}
+
+.balance-error {
+  color: #d33;
+}
+
+.balance-error button {
+  margin-left: 8px;
+}
+
+.balance-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
