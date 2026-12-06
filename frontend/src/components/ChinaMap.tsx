@@ -1,23 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
 import * as echarts from 'echarts/core'
 import type { ECharts, EChartsCoreOption } from 'echarts/core'
-import { MapChart } from 'echarts/charts'
-import { TooltipComponent } from 'echarts/components'
+import { ScatterChart } from 'echarts/charts'
+import { GeoComponent, TooltipComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import { errorMessage } from '../api'
 import { shortProvince } from '../format'
-import type { Visit } from '../types'
+import type { City, Visit } from '../types'
 
-echarts.use([MapChart, TooltipComponent, CanvasRenderer])
+echarts.use([ScatterChart, GeoComponent, TooltipComponent, CanvasRenderer])
 
 type ChinaGeoJson = {
   features: Array<{ properties: { name?: string } }>
 }
 
+export type CityPoint = {
+  city: City
+  count: number
+}
+
 type Props = {
   visitsByProvince: Map<string, Visit[]>
-  selected: string | null
-  onSelect: (province: string) => void
+  cityPoints: CityPoint[]
+  selectedProvince: string | null
+  selectedCity: string | null
+  onSelectProvince: (province: string) => void
+  onSelectCity: (city: City) => void
 }
 
 function areaColor(count: number): string {
@@ -27,12 +35,24 @@ function areaColor(count: number): string {
   return '#eeecf3'
 }
 
-export default function ChinaMap({ visitsByProvince, selected, onSelect }: Props) {
+export default function ChinaMap({
+  visitsByProvince,
+  cityPoints,
+  selectedProvince,
+  selectedCity,
+  onSelectProvince,
+  onSelectCity,
+}: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<ECharts | null>(null)
+  const callbacks = useRef({ onSelectProvince, onSelectCity })
   const [provinces, setProvinces] = useState<string[]>([])
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    callbacks.current = { onSelectProvince, onSelectCity }
+  }, [onSelectCity, onSelectProvince])
 
   useEffect(() => {
     const container = containerRef.current
@@ -41,7 +61,14 @@ export default function ChinaMap({ visitsByProvince, selected, onSelect }: Props
     const chart = echarts.init(container)
     chartRef.current = chart
     chart.on('click', (params) => {
-      if (typeof params.name === 'string' && params.name) onSelect(params.name)
+      const data = (params as { data?: { city?: City } }).data
+      if (data?.city) {
+        callbacks.current.onSelectCity(data.city)
+        return
+      }
+      if (typeof params.name === 'string' && params.name) {
+        callbacks.current.onSelectProvince(params.name)
+      }
     })
 
     const observer = new ResizeObserver(() => chart.resize())
@@ -52,7 +79,7 @@ export default function ChinaMap({ visitsByProvince, selected, onSelect }: Props
       chart.dispose()
       chartRef.current = null
     }
-  }, [onSelect])
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -89,17 +116,34 @@ export default function ChinaMap({ visitsByProvince, selected, onSelect }: Props
     const chart = chartRef.current
     if (!chart || !ready) return
 
-    const data = provinces.map((name) => {
+    const regions = provinces.map((name) => {
       const count = visitsByProvince.get(name)?.length ?? 0
+      const active = name === selectedProvince
       return {
         name,
-        value: count,
         itemStyle: {
           areaColor: areaColor(count),
-          ...(name === selected
-            ? { borderColor: '#5b21b6', borderWidth: 2 }
-            : {}),
+          ...(active ? { borderColor: '#5b21b6', borderWidth: 2 } : {}),
         },
+      }
+    })
+
+    const points = cityPoints.map(({ city, count }) => {
+      const active = city.province === selectedProvince && city.name === selectedCity
+      return {
+        name: city.name,
+        value: [city.lng, city.lat, count],
+        city,
+        ...(active
+          ? {
+              symbolSize: 16,
+              itemStyle: {
+                color: '#4c1d95',
+                borderColor: '#ffffff',
+                borderWidth: 2,
+              },
+            }
+          : {}),
       }
     })
 
@@ -107,44 +151,78 @@ export default function ChinaMap({ visitsByProvince, selected, onSelect }: Props
       tooltip: {
         trigger: 'item',
         formatter: (params: unknown) => {
-          const { name, value } = params as { name?: string; value?: number }
-          if (!name) return ''
-          const count = typeof value === 'number' ? value : 0
-          return `${shortProvince(name)}<br/>${count > 0 ? `${count} 条记录` : '尚未点亮'}`
+          const item = params as {
+            name?: string
+            seriesType?: string
+            data?: { value?: [number, number, number] }
+          }
+          if (!item.name) return ''
+          if (item.seriesType === 'scatter') {
+            const count = item.data?.value?.[2] ?? 0
+            return `${item.name}<br/>${count} 条记录`
+          }
+          const count = visitsByProvince.get(item.name)?.length ?? 0
+          return `${shortProvince(item.name)}<br/>${count > 0 ? `${count} 条记录` : '尚未点亮'}`
         },
+      },
+      geo: {
+        map: 'china',
+        roam: true,
+        scaleLimit: { min: 0.8, max: 6 },
+        selectedMode: false,
+        layoutCenter: ['50%', '50%'],
+        layoutSize: '100%',
+        label: { show: false },
+        itemStyle: {
+          areaColor: '#eeecf3',
+          borderColor: '#ffffff',
+          borderWidth: 1,
+        },
+        emphasis: {
+          label: {
+            show: true,
+            color: '#4c1d95',
+            fontSize: 12,
+            formatter: (params: { name?: string }) =>
+              params.name ? shortProvince(params.name) : '',
+          },
+          itemStyle: { areaColor: '#ddd6fe' },
+        },
+        regions,
       },
       series: [
         {
-          type: 'map',
-          map: 'china',
-          roam: true,
-          scaleLimit: { min: 0.8, max: 6 },
-          selectedMode: false,
-          layoutCenter: ['50%', '50%'],
-          layoutSize: '100%',
-          label: { show: false },
+          type: 'scatter',
+          coordinateSystem: 'geo',
+          data: points,
+          symbolSize: (value: unknown) => {
+            const count = Array.isArray(value) ? Number(value[2]) : 1
+            return Math.min(14, 6 + count * 2)
+          },
           itemStyle: {
-            areaColor: '#eeecf3',
+            color: '#7c3aed',
             borderColor: '#ffffff',
             borderWidth: 1,
+            shadowBlur: 4,
+            shadowColor: 'rgba(109, 40, 217, 0.45)',
           },
           emphasis: {
+            scale: 1.6,
             label: {
               show: true,
-              color: '#4c1d95',
+              position: 'top',
+              formatter: '{b}',
               fontSize: 12,
-              formatter: (params: { name?: string }) =>
-                params.name ? shortProvince(params.name) : '',
+              color: '#4c1d95',
             },
-            itemStyle: { areaColor: '#ddd6fe' },
           },
-          data,
+          z: 10,
         },
       ],
     }
 
     chart.setOption(option)
-  }, [provinces, ready, selected, visitsByProvince])
+  }, [cityPoints, provinces, ready, selectedCity, selectedProvince, visitsByProvince])
 
   const reload = () => {
     setError('')

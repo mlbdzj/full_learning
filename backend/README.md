@@ -15,4 +15,5 @@ uv run uvicorn app.main:app --reload --port 8000
 ## 说明
 
 - 不需要额外的数据库服务，使用 Python 标准库 `sqlite3`
-- 记录字段：`province`、`place`、`visitedMonth`（`YYYY-MM`）、`category`、`rating`（1–5，可空）、`note`
+- 记录字段：`province`、`city`、`place`、`visitedMonth`（`YYYY-MM`）、`category`、`rating`（1–5，可空）、`note`
+- 旧版本数据没有城市时 `city` 为空字符串，可在前端编辑补录

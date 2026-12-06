@@ -11,6 +11,7 @@ class VisitBase(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
 
     province: str = Field(min_length=1, max_length=30)
+    city: str = Field(default="", max_length=30)
     place: str = Field(min_length=1, max_length=50)
     visited_month: Month
     category: Category = "旅行"
@@ -19,13 +20,14 @@ class VisitBase(BaseModel):
 
 
 class VisitCreate(VisitBase):
-    pass
+    city: str = Field(min_length=1, max_length=30)
 
 
 class VisitUpdate(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
 
     province: str | None = Field(default=None, min_length=1, max_length=30)
+    city: str | None = Field(default=None, min_length=1, max_length=30)
     place: str | None = Field(default=None, min_length=1, max_length=50)
     visited_month: Month | None = None
     category: Category | None = None

@@ -1,20 +1,32 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { CATEGORIES, type Visit, type VisitInput } from '../types'
+import {
+  CATEGORIES,
+  type City,
+  type Visit,
+  type VisitInput,
+} from '../types'
 import { currentMonth } from '../format'
 
 type Props = {
   province: string
+  cities: City[]
+  defaultCity: string
   initial?: Visit
   submitting: boolean
   onSubmit: (input: VisitInput) => Promise<void>
   onCancel: () => void
 }
 
-function initialInput(province: string, visit?: Visit): VisitInput {
+function initialInput(
+  province: string,
+  defaultCity: string,
+  visit?: Visit,
+): VisitInput {
   if (visit) {
     return {
       province: visit.province,
+      city: visit.city || defaultCity,
       place: visit.place,
       visitedMonth: visit.visitedMonth,
       category: visit.category,
@@ -24,6 +36,7 @@ function initialInput(province: string, visit?: Visit): VisitInput {
   }
   return {
     province,
+    city: defaultCity,
     place: '',
     visitedMonth: currentMonth(),
     category: '旅行',
@@ -34,12 +47,16 @@ function initialInput(province: string, visit?: Visit): VisitInput {
 
 export default function VisitForm({
   province,
+  cities,
+  defaultCity,
   initial,
   submitting,
   onSubmit,
   onCancel,
 }: Props) {
-  const [form, setForm] = useState<VisitInput>(() => initialInput(province, initial))
+  const [form, setForm] = useState<VisitInput>(() =>
+    initialInput(province, defaultCity, initial),
+  )
   const [error, setError] = useState('')
 
   const update = (patch: Partial<VisitInput>) =>
@@ -48,6 +65,10 @@ export default function VisitForm({
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     const place = form.place.trim()
+    if (!form.city) {
+      setError('请选择城市')
+      return
+    }
     if (!place) {
       setError('请填写地点名称')
       return
@@ -71,12 +92,26 @@ export default function VisitForm({
 
   return (
     <form className="visit-form" onSubmit={submit}>
+      <label htmlFor="city">城市</label>
+      <select
+        id="city"
+        value={form.city}
+        onChange={(event) => update({ city: event.target.value })}
+      >
+        <option value="">请选择城市</option>
+        {cities.map((city) => (
+          <option key={city.adcode} value={city.name}>
+            {city.name}
+          </option>
+        ))}
+      </select>
+
       <label htmlFor="place">地点名称</label>
       <input
         id="place"
         value={form.place}
         maxLength={50}
-        placeholder="例如：杭州西湖"
+        placeholder="例如：西湖"
         autoFocus
         onChange={(event) => update({ place: event.target.value })}
       />

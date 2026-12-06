@@ -6,8 +6,8 @@ from pathlib import Path
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "visits.db"
 
 INSERT_SQL = """
-INSERT INTO visits (province, place, visited_month, category, rating, note, created_at, updated_at)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+INSERT INTO visits (province, city, place, visited_month, category, rating, note, created_at, updated_at)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
 """
 
 
@@ -29,6 +29,7 @@ def init_db() -> None:
             CREATE TABLE IF NOT EXISTS visits (
                 id            INTEGER PRIMARY KEY AUTOINCREMENT,
                 province      TEXT    NOT NULL,
+                city          TEXT    NOT NULL DEFAULT '',
                 place         TEXT    NOT NULL,
                 visited_month TEXT    NOT NULL,
                 category      TEXT    NOT NULL DEFAULT '旅行',
@@ -39,6 +40,13 @@ def init_db() -> None:
             )
             """
         )
+        columns = {
+            row["name"] for row in connection.execute("PRAGMA table_info(visits)")
+        }
+        if "city" not in columns:
+            connection.execute(
+                "ALTER TABLE visits ADD COLUMN city TEXT NOT NULL DEFAULT ''"
+            )
         connection.execute(
             "CREATE INDEX IF NOT EXISTS idx_visits_province ON visits(province)"
         )
@@ -67,6 +75,7 @@ def create_visit(values: dict) -> dict:
             INSERT_SQL,
             (
                 values["province"],
+                values.get("city", ""),
                 values["place"],
                 values["visited_month"],
                 values["category"],

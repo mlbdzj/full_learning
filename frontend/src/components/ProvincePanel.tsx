@@ -1,22 +1,28 @@
 import { useState } from 'react'
-import type { Visit, VisitInput } from '../types'
-import { formatMonth, shortProvince, stars } from '../format'
+import type { City, Visit, VisitInput } from '../types'
+import { formatMonth, shortCity, shortProvince, stars } from '../format'
 import VisitForm from './VisitForm'
 
 type Props = {
   province: string
+  city: string | null
   visits: Visit[]
+  cities: City[]
   busy: boolean
   onSave: (input: VisitInput, editing: Visit | null) => Promise<void>
   onDelete: (visit: Visit) => Promise<void>
+  onSelectCity: (city: string | null) => void
 }
 
 export default function ProvincePanel({
   province,
+  city,
   visits,
+  cities,
   busy,
   onSave,
   onDelete,
+  onSelectCity,
 }: Props) {
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Visit | null>(null)
@@ -43,55 +49,113 @@ export default function ProvincePanel({
     }
   }
 
-  const shortName = shortProvince(province)
+  const cityOptions = cities
+    .map((item) => ({
+      city: item,
+      count: visits.filter((visit) => visit.city === item.name).length,
+    }))
+    .filter((item) => item.count > 0)
+    .sort(
+      (a, b) =>
+        b.count - a.count || a.city.name.localeCompare(b.city.name, 'zh-CN'),
+    )
+
+  const filtered = city ? visits.filter((visit) => visit.city === city) : visits
+  const title = city ? shortCity(city) : shortProvince(province)
 
   return (
     <section>
       <header className="province-header">
         <div>
-          <h2>{shortName}</h2>
+          <h2>{title}</h2>
           <p className="muted">
-            {visits.length > 0 ? `已点亮 · ${visits.length} 条记录` : '尚未点亮'}
+            {city
+              ? `${shortProvince(province)} · ${filtered.length} 条记录`
+              : visits.length > 0
+                ? `已点亮 · ${visits.length} 条记录${cityOptions.length > 0 ? ` · ${cityOptions.length} 个城市` : ''}`
+                : '尚未点亮'}
           </p>
         </div>
-        {!showForm && (
-          <button
-            type="button"
-            className="primary"
-            onClick={() => {
-              setEditing(null)
-              setShowForm(true)
-            }}
-          >
-            添加记录
-          </button>
-        )}
+        <div className="province-actions">
+          {city && (
+            <button type="button" onClick={() => onSelectCity(null)}>
+              全省
+            </button>
+          )}
+          {!showForm && (
+            <button
+              type="button"
+              className="primary"
+              onClick={() => {
+                setEditing(null)
+                setShowForm(true)
+              }}
+            >
+              添加记录
+            </button>
+          )}
+        </div>
       </header>
 
+      {cityOptions.length > 0 && (
+        <div className="city-chips">
+          <button
+            type="button"
+            className={city === null ? 'chip active' : 'chip'}
+            onClick={() => onSelectCity(null)}
+          >
+            全省
+          </button>
+          {cityOptions.map((item) => (
+            <button
+              key={item.city.adcode}
+              type="button"
+              className={city === item.city.name ? 'chip active' : 'chip'}
+              onClick={() => onSelectCity(item.city.name)}
+            >
+              {shortCity(item.city.name)} <span>{item.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       {error && <p className="form-error">{error}</p>}
+
+      {!city && visits.some((visit) => !visit.city) && (
+        <p className="muted">
+          有 {visits.filter((visit) => !visit.city).length}{' '}
+          条记录还没有城市，点「编辑」补上。
+        </p>
+      )}
 
       {showForm || editing ? (
         <VisitForm
           key={editing?.id ?? 'new'}
           province={province}
+          cities={cities}
+          defaultCity={city ?? ''}
           initial={editing ?? undefined}
           submitting={busy}
           onSubmit={save}
           onCancel={closeForm}
         />
-      ) : visits.length === 0 ? (
+      ) : filtered.length === 0 ? (
         <p className="empty-hint">
-          {shortName}还没有足迹。添加第一条记录，把它点亮吧。
+          {title}
+          还没有记录。添加第一条记录，把它点亮吧。
         </p>
       ) : (
         <ul className="visit-list">
-          {visits.map((visit) => (
+          {filtered.map((visit) => (
             <li key={visit.id} className="visit-item">
               <div className="visit-head">
                 <strong>{visit.place}</strong>
                 <time>{formatMonth(visit.visitedMonth)}</time>
               </div>
               <div className="visit-meta">
+                <span className="city-name">
+                  {visit.city ? shortCity(visit.city) : '未填写城市'}
+                </span>
                 <span className="tag">{visit.category}</span>
                 <span className="stars">{stars(visit.rating)}</span>
               </div>

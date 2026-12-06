@@ -1,6 +1,6 @@
 # full_learning
 
-TS + React 学习项目。当前功能：**人生轨迹地图** —— 在中国地图上点亮去过的省份，记录地点、到访月份、分类、评分和笔记。
+TS + React 学习项目。当前功能：**人生轨迹地图** —— 在中国地图上点亮去过的省份和城市，记录地点、城市、到访月份、分类、评分和笔记。
 
 ## 结构
 
@@ -41,4 +41,7 @@ npm run dev
 
 ## 地图数据
 
-`frontend/public/china.json` 来自阿里云 DataV GeoAtlas 的省级边界数据（`http://geo.datav.aliyun.com/areas_v3/bound/100000_full.json`），随项目一起加载，运行时不访问外网。该数据仅用于个人学习；若要公开上线，请换用带审图号的合规地图数据。
+- `frontend/public/china.json`：省级边界，来自阿里云 DataV GeoAtlas（`http://geo.datav.aliyun.com/areas_v3/bound/100000_full.json`），随项目加载，运行时不访问外网。
+- `frontend/src/data/cities.json`：全国 370 个市级单位的名称、adcode 和中心坐标，由 DataV 各省市级数据整理生成，用于地图上的城市圆点。
+
+以上数据仅用于个人学习；若要公开上线，请换用带审图号的合规地图数据。

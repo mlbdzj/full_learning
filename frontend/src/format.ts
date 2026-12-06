@@ -7,6 +7,10 @@ export function shortProvince(name: string): string {
     .replace(/[省市]$/, '')
 }
 
+export function shortCity(name: string): string {
+  return name.replace(/(地区|盟)$/, '').replace(/市$/, '')
+}
+
 export function formatMonth(value: string): string {
   const [year, month] = value.split('-')
   if (!year || !month) return value

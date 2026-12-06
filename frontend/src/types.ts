@@ -3,9 +3,18 @@ export type Category = (typeof CATEGORIES)[number]
 
 export const TOTAL_PROVINCES = 34
 
+export type City = {
+  name: string
+  adcode: number
+  province: string
+  lng: number
+  lat: number
+}
+
 export type Visit = {
   id: number
   province: string
+  city: string
   place: string
   visitedMonth: string
   category: Category

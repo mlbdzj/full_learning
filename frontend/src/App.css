@@ -164,6 +164,42 @@
   margin-top: 4px;
 }
 
+.province-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.province-actions button {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.chip span {
+  margin-left: 2px;
+  opacity: 0.7;
+}
+
+.chip.active {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
 .empty-hint {
   margin-top: 18px;
   font-size: 14px;
