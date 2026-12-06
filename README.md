@@ -1,1 +1,44 @@
-TS + React
+# full_learning
+
+TS + React 学习项目。当前功能：**人生轨迹地图** —— 在中国地图上点亮去过的省份，记录地点、到访月份、分类、评分和笔记。
+
+## 结构
+
+- `frontend`：React 19 + TypeScript + Vite + ECharts，渲染中国省级行政区地图
+- `backend`：FastAPI + SQLite，持久化足迹记录
+
+## 本地启动
+
+### 1. 后端
+
+```powershell
+cd backend
+uv sync
+uv run uvicorn app.main:app --reload --port 8000
+```
+
+- 数据保存在 `backend/data/visits.db`，首次启动自动建表
+- 接口文档：http://127.0.0.1:8000/docs
+
+### 2. 前端
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+打开 http://localhost:5173 ；`/api` 请求由 Vite 代理到 `127.0.0.1:8000`。
+
+## 接口
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/visits` | 全部记录，按到访月份倒序 |
+| POST | `/api/visits` | 新增记录 |
+| PATCH | `/api/visits/{id}` | 修改记录 |
+| DELETE | `/api/visits/{id}` | 删除记录 |
+
+## 地图数据
+
+`frontend/public/china.json` 来自阿里云 DataV GeoAtlas 的省级边界数据（`http://geo.datav.aliyun.com/areas_v3/bound/100000_full.json`），随项目一起加载，运行时不访问外网。该数据仅用于个人学习；若要公开上线，请换用带审图号的合规地图数据。
