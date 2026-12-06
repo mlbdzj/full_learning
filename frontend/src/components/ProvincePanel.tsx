@@ -12,6 +12,7 @@ type Props = {
   onSave: (input: VisitInput, editing: Visit | null) => Promise<void>
   onDelete: (visit: Visit) => Promise<void>
   onSelectCity: (city: string | null) => void
+  onBack: () => void
 }
 
 export default function ProvincePanel({
@@ -23,6 +24,7 @@ export default function ProvincePanel({
   onSave,
   onDelete,
   onSelectCity,
+  onBack,
 }: Props) {
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Visit | null>(null)
@@ -65,6 +67,9 @@ export default function ProvincePanel({
 
   return (
     <section>
+      <button type="button" className="back-button" onClick={onBack}>
+        ← 返回全国总览
+      </button>
       <header className="province-header">
         <div>
           <h2>{title}</h2>

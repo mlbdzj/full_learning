@@ -80,6 +80,26 @@ export default function App() {
     return [...points.values()]
   }, [visits])
 
+  const visitedProvinces = useMemo(
+    () =>
+      [...groups.entries()]
+        .map(([province, list]) => ({
+          province,
+          count: list.length,
+          cities: new Set(
+            list
+              .map((visit) => visit.city)
+              .filter((city): city is string => Boolean(city)),
+          ).size,
+        }))
+        .sort(
+          (a, b) =>
+            b.count - a.count ||
+            a.province.localeCompare(b.province, 'zh-CN'),
+        ),
+    [groups],
+  )
+
   const save = async (input: VisitInput, editing: Visit | null) => {
     setBusy(true)
     try {
@@ -190,6 +210,7 @@ export default function App() {
               onSave={save}
               onDelete={remove}
               onSelectCity={selectCityInProvince}
+              onBack={() => setSelection(null)}
             />
           ) : (
             <section className="overview">
@@ -207,6 +228,25 @@ export default function App() {
                   <p className="muted">
                     点击地图上的省份或城市圆点，查看或添加记录。
                   </p>
+                  <h3>去过的省份</h3>
+                  <ul className="recent">
+                    {visitedProvinces.map((item) => (
+                      <li key={item.province}>
+                        <button
+                          type="button"
+                          onClick={() => selectProvince(item.province)}
+                        >
+                          <span className="recent-place">
+                            {shortProvince(item.province)}
+                          </span>
+                          <span className="recent-meta">
+                            {item.count} 条记录
+                            {item.cities > 0 ? ` · ${item.cities} 个城市` : ''}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                   <h3>最近到访</h3>
                   <ul className="recent">
                     {visits.slice(0, 5).map((visit) => (

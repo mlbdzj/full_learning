@@ -160,6 +160,12 @@
   gap: 12px;
 }
 
+.back-button {
+  margin-bottom: 12px;
+  padding: 3px 10px;
+  font-size: 13px;
+}
+
 .province-header .muted {
   margin-top: 4px;
 }
