@@ -226,10 +226,10 @@ export default function App() {
                   </ul>
                 </>
               )}
-              <BalanceCard />
             </section>
           )}
         </aside>
+        <BalanceCard />
       </main>
     </div>
   )
