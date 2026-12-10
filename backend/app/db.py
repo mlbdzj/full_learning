@@ -39,7 +39,7 @@ def open_pool(wait_timeout: float = 5.0) -> None:
     if not DATABASE_URL:
         raise RuntimeError(
             "缺少 DATABASE_URL：请复制 backend/.env.example 为 backend/.env 并填写连接串，"
-            "例如 postgresql://用户:密码@127.0.0.1:5432/full_learning_dev"
+            "例如 postgresql://postgres:密码@127.0.0.1:5432/full_coding_dev"
         )
     pool = ConnectionPool(
         DATABASE_URL,

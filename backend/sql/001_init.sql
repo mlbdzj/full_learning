@@ -1,5 +1,6 @@
 -- visits schema (single source of truth). Apply manually once per new database:
---   docker exec -i pg psql -U postgres -d full_learning_dev < /opt/pg/001_init.sql
+--   docker exec -i pg psql -U postgres -d full_coding_dev < /opt/pg/001_init.sql
+-- Same file applies to the production database full_coding.
 -- For structure changes add 002_xxx.sql instead of editing this file: a database
 -- that already ran it never reruns it.
 -- Keep everything above SET pure ASCII: if the container locale is not UTF-8,
