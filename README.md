@@ -5,7 +5,7 @@ TS + React 学习项目。当前功能：**人生轨迹地图** —— 在中国
 ## 结构
 
 - `frontend`：React 19 + TypeScript + Vite + ECharts，渲染中国省级行政区地图
-- `backend`：FastAPI + SQLite，持久化足迹记录
+- `backend`：FastAPI + PostgreSQL（psycopg 3 连接池），持久化足迹记录
 
 ## 本地启动
 
@@ -13,11 +13,14 @@ TS + React 学习项目。当前功能：**人生轨迹地图** —— 在中国
 
 ```powershell
 cd backend
+Copy-Item .env.example .env      # 第一次运行时，填写真实连接串
 uv sync
 uv run uvicorn app.main:app --reload --port 8000
 ```
 
-- 数据保存在 `backend/data/visits.db`，首次启动自动建表
+- 数据保存在 PostgreSQL，连接串来自 `DATABASE_URL`（本地写在 `backend/.env`，不入库）
+- 表结构由 `backend/sql/001_init.sql` 管理，需手动执行一次；应用不会自动建表
+- 连不上数据库或表不存在时，启动阶段直接报错，不会带病运行
 - 接口文档：http://127.0.0.1:8000/docs
 
 ### 2. 前端

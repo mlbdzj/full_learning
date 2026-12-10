@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -37,5 +38,6 @@ class VisitUpdate(BaseModel):
 
 class VisitOut(VisitBase):
     id: int
-    created_at: str
-    updated_at: str
+    # 数据库返回 timestamptz，序列化成带时区的 ISO 8601 字符串。
+    created_at: datetime
+    updated_at: datetime
