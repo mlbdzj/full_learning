@@ -7,8 +7,5 @@ npm install
 npm run dev
 ```
 
-余额接口通过 Vite 开发服务器代理请求，API Key 放在 `.env.local`（已被 `.gitignore` 忽略）：
-
-```dotenv
-DEEPSEEK_API_KEY=sk-...
-```
+余额卡片调后端的 `GET /api/balance`，由 Vite 的 `/api` 代理转发到 `127.0.0.1:8000`。
+DeepSeek 的 API Key 只放在 `backend/.env`（`DEEPSEEK_API_KEY`），前端不再保存任何密钥。

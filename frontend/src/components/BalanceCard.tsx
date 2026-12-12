@@ -21,11 +21,17 @@ const describeError = (e: unknown) =>
   e instanceof Error ? e.message : '请求失败'
 
 async function requestBalance(): Promise<BalanceResponse> {
-  const res = await fetch('/api/deepseek/user/balance')
-  if (res.status === 401) {
-    throw new Error('API Key 无效，请检查 frontend/.env.local 并重启 dev server')
+  const res = await fetch('/api/balance')
+  if (!res.ok) {
+    let message = `接口返回 ${res.status}`
+    try {
+      const body = (await res.json()) as { detail?: unknown }
+      if (typeof body.detail === 'string') message = body.detail
+    } catch {
+      // 非 JSON 错误体，保留默认提示
+    }
+    throw new Error(message)
   }
-  if (!res.ok) throw new Error(`接口返回 ${res.status}`)
   return (await res.json()) as BalanceResponse
 }
 
