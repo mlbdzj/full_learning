@@ -20,6 +20,7 @@ uv run uvicorn app.main:app --reload --port 8000
 
 - 数据保存在 PostgreSQL：本地开发连测试库 `full_coding_dev`，线上用环境变量指向正式库 `full_coding`
 - 连接串只认 `DATABASE_URL`（本地写在 `backend/.env`，不入库）
+- `DEEPSEEK_API_KEY` 也只放 `backend/.env`；前端余额卡片走 `GET /api/balance`，浏览器里没有密钥
 - 表结构由 `backend/sql/001_init.sql` 管理，需手动执行一次；应用不会自动建表
 - 连不上数据库或表不存在时，启动阶段直接报错，不会带病运行
 - 接口文档：http://127.0.0.1:8000/docs
@@ -42,6 +43,7 @@ npm run dev
 | POST | `/api/visits` | 新增记录 |
 | PATCH | `/api/visits/{id}` | 修改记录 |
 | DELETE | `/api/visits/{id}` | 删除记录 |
+| GET | `/api/balance` | 代理 DeepSeek 余额查询（API Key 只在后端 `.env`） |
 
 ## 地图数据
 

@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from psycopg_pool import PoolTimeout
 
-from . import db
+from . import db, deepseek
 from .schemas import VisitCreate, VisitOut, VisitUpdate
 
 
@@ -64,3 +64,12 @@ def delete_visit(visit_id: int) -> Response:
     if not db.delete_visit(visit_id):
         raise HTTPException(status_code=404, detail="记录不存在")
     return Response(status_code=204)
+
+
+@app.get("/api/balance")
+def get_balance() -> dict:
+    """代理 DeepSeek 余额查询，key 只留在后端。"""
+    try:
+        return deepseek.get_balance()
+    except deepseek.DeepSeekError as error:
+        raise HTTPException(status_code=error.status_code, detail=error.detail) from error
